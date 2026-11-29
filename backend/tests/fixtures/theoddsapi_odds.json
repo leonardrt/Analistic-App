@@ -1,0 +1,82 @@
+[
+  {
+    "id": "toa_bos_nyk_20261109",
+    "sport_key": "basketball_nba",
+    "sport_title": "NBA",
+    "commence_time": "2026-11-09T00:00:00Z",
+    "home_team": "Boston Celtics",
+    "away_team": "New York Knicks",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "last_update": "2026-11-09T18:00:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-09T18:00:00Z",
+            "outcomes": [
+              {"name": "Boston Celtics",  "price": 1.72},
+              {"name": "New York Knicks", "price": 2.15}
+            ]
+          }
+        ]
+      },
+      {
+        "key": "fanduel",
+        "title": "FanDuel",
+        "last_update": "2026-11-09T18:05:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-09T18:05:00Z",
+            "outcomes": [
+              {"name": "Boston Celtics",  "price": 1.74},
+              {"name": "New York Knicks", "price": 2.10}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toa_lal_den_20261109",
+    "sport_key": "basketball_nba",
+    "sport_title": "NBA",
+    "commence_time": "2026-11-09T03:30:00Z",
+    "home_team": "Los Angeles Lakers",
+    "away_team": "Denver Nuggets",
+    "bookmakers": [
+      {
+        "key": "draftkings",
+        "title": "DraftKings",
+        "last_update": "2026-11-09T18:00:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-09T18:00:00Z",
+            "outcomes": [
+              {"name": "Los Angeles Lakers", "price": 1.95},
+              {"name": "Denver Nuggets",     "price": 1.90}
+            ]
+          }
+        ]
+      },
+      {
+        "key": "betmgm",
+        "title": "BetMGM",
+        "last_update": "2026-11-09T18:10:00Z",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-09T18:10:00Z",
+            "outcomes": [
+              {"name": "Los Angeles Lakers", "price": 1.93},
+              {"name": "Denver Nuggets",     "price": 1.92}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

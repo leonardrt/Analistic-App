@@ -1,0 +1,56 @@
+{
+  "events": [
+    {
+      "id": "401671801",
+      "date": "2026-09-07T17:00:00Z",
+      "season": {"year": 2026, "type": 2},
+      "week": {"number": 1},
+      "status": {"type": {"completed": true, "description": "Final"}},
+      "competitions": [{
+        "competitors": [
+          {"homeAway": "home", "team": {"id": "12", "displayName": "Kansas City Chiefs", "abbreviation": "KC"},  "score": "27"},
+          {"homeAway": "away", "team": {"id": "17", "displayName": "New England Patriots","abbreviation": "NE"}, "score": "20"}
+        ]
+      }]
+    },
+    {
+      "id": "401671802",
+      "date": "2026-09-07T20:30:00Z",
+      "season": {"year": 2026, "type": 2},
+      "week": {"number": 1},
+      "status": {"type": {"completed": true, "description": "Final"}},
+      "competitions": [{
+        "competitors": [
+          {"homeAway": "home", "team": {"id": "24", "displayName": "San Francisco 49ers","abbreviation": "SF"}, "score": "31"},
+          {"homeAway": "away", "team": {"id": "14", "displayName": "Los Angeles Rams",   "abbreviation": "LAR"},"score": "14"}
+        ]
+      }]
+    },
+    {
+      "id": "401671901",
+      "date": "2026-09-13T17:00:00Z",
+      "season": {"year": 2026, "type": 2},
+      "week": {"number": 2},
+      "status": {"type": {"completed": false, "description": "Scheduled"}},
+      "competitions": [{
+        "competitors": [
+          {"homeAway": "home", "team": {"id": "6",  "displayName": "Dallas Cowboys",     "abbreviation": "DAL"}, "score": "0"},
+          {"homeAway": "away", "team": {"id": "21", "displayName": "Philadelphia Eagles","abbreviation": "PHI"}, "score": "0"}
+        ]
+      }]
+    },
+    {
+      "id": "401671902",
+      "date": "2026-09-13T20:25:00Z",
+      "season": {"year": 2026, "type": 2},
+      "week": {"number": 2},
+      "status": {"type": {"completed": false, "description": "Scheduled"}},
+      "competitions": [{
+        "competitors": [
+          {"homeAway": "home", "team": {"id": "2",  "displayName": "Buffalo Bills",   "abbreviation": "BUF"}, "score": "0"},
+          {"homeAway": "away", "team": {"id": "12", "displayName": "Kansas City Chiefs","abbreviation": "KC"},  "score": "0"}
+        ]
+      }]
+    }
+  ]
+}

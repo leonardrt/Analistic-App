@@ -1,0 +1,40 @@
+{
+  "sports": [{
+    "leagues": [{
+      "teams": [
+        {"team": {"id": "1",  "displayName": "Atlanta Falcons",       "abbreviation": "ATL", "location": "Atlanta",        "color": "a71930"}},
+        {"team": {"id": "2",  "displayName": "Buffalo Bills",         "abbreviation": "BUF", "location": "Buffalo",        "color": "00338d"}},
+        {"team": {"id": "3",  "displayName": "Chicago Bears",         "abbreviation": "CHI", "location": "Chicago",        "color": "0b162a"}},
+        {"team": {"id": "4",  "displayName": "Cincinnati Bengals",    "abbreviation": "CIN", "location": "Cincinnati",     "color": "fb4f14"}},
+        {"team": {"id": "5",  "displayName": "Cleveland Browns",      "abbreviation": "CLE", "location": "Cleveland",      "color": "311d00"}},
+        {"team": {"id": "6",  "displayName": "Dallas Cowboys",        "abbreviation": "DAL", "location": "Dallas",         "color": "003594"}},
+        {"team": {"id": "7",  "displayName": "Denver Broncos",        "abbreviation": "DEN", "location": "Denver",         "color": "fb4f14"}},
+        {"team": {"id": "8",  "displayName": "Detroit Lions",         "abbreviation": "DET", "location": "Detroit",        "color": "0076b6"}},
+        {"team": {"id": "9",  "displayName": "Green Bay Packers",     "abbreviation": "GB",  "location": "Green Bay",      "color": "203731"}},
+        {"team": {"id": "10", "displayName": "Tennessee Titans",      "abbreviation": "TEN", "location": "Tennessee",      "color": "4b92db"}},
+        {"team": {"id": "11", "displayName": "Indianapolis Colts",    "abbreviation": "IND", "location": "Indianapolis",   "color": "002c5f"}},
+        {"team": {"id": "12", "displayName": "Kansas City Chiefs",    "abbreviation": "KC",  "location": "Kansas City",    "color": "e31837"}},
+        {"team": {"id": "13", "displayName": "Las Vegas Raiders",     "abbreviation": "LV",  "location": "Las Vegas",      "color": "000000"}},
+        {"team": {"id": "14", "displayName": "Los Angeles Rams",      "abbreviation": "LAR", "location": "Los Angeles",    "color": "003594"}},
+        {"team": {"id": "15", "displayName": "Miami Dolphins",        "abbreviation": "MIA", "location": "Miami",          "color": "008e97"}},
+        {"team": {"id": "16", "displayName": "Minnesota Vikings",     "abbreviation": "MIN", "location": "Minnesota",      "color": "4f2683"}},
+        {"team": {"id": "17", "displayName": "New England Patriots",  "abbreviation": "NE",  "location": "New England",    "color": "002244"}},
+        {"team": {"id": "18", "displayName": "New Orleans Saints",    "abbreviation": "NO",  "location": "New Orleans",    "color": "d3bc8d"}},
+        {"team": {"id": "19", "displayName": "New York Giants",       "abbreviation": "NYG", "location": "New York",       "color": "0b2265"}},
+        {"team": {"id": "20", "displayName": "New York Jets",         "abbreviation": "NYJ", "location": "New York",       "color": "125740"}},
+        {"team": {"id": "21", "displayName": "Philadelphia Eagles",   "abbreviation": "PHI", "location": "Philadelphia",   "color": "004c54"}},
+        {"team": {"id": "22", "displayName": "Arizona Cardinals",     "abbreviation": "ARI", "location": "Arizona",        "color": "97233f"}},
+        {"team": {"id": "23", "displayName": "Los Angeles Chargers",  "abbreviation": "LAC", "location": "Los Angeles",    "color": "0080c6"}},
+        {"team": {"id": "24", "displayName": "San Francisco 49ers",   "abbreviation": "SF",  "location": "San Francisco",  "color": "aa0000"}},
+        {"team": {"id": "25", "displayName": "Seattle Seahawks",      "abbreviation": "SEA", "location": "Seattle",        "color": "002244"}},
+        {"team": {"id": "26", "displayName": "Tampa Bay Buccaneers",  "abbreviation": "TB",  "location": "Tampa Bay",      "color": "d50a0a"}},
+        {"team": {"id": "27", "displayName": "Washington Commanders", "abbreviation": "WSH", "location": "Washington",     "color": "5a1414"}},
+        {"team": {"id": "28", "displayName": "Carolina Panthers",     "abbreviation": "CAR", "location": "Carolina",       "color": "0085ca"}},
+        {"team": {"id": "29", "displayName": "Jacksonville Jaguars",  "abbreviation": "JAX", "location": "Jacksonville",   "color": "006778"}},
+        {"team": {"id": "30", "displayName": "Baltimore Ravens",      "abbreviation": "BAL", "location": "Baltimore",      "color": "241773"}},
+        {"team": {"id": "33", "displayName": "Houston Texans",        "abbreviation": "HOU", "location": "Houston",        "color": "03202f"}},
+        {"team": {"id": "34", "displayName": "Pittsburgh Steelers",   "abbreviation": "PIT", "location": "Pittsburgh",     "color": "ffb612"}}
+      ]
+    }]
+  }]
+}

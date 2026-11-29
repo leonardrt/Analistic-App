@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: analistic_db
+    environment:
+      POSTGRES_USER: analistic
+      POSTGRES_PASSWORD: analistic
+      POSTGRES_DB: analistic_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analistic -d analistic_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: analistic_api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://analistic:analistic@db:5432/analistic_db
+      DEMO_MODE: "true"
+      NBA_CURRENT_SEASON: "2026"
+      LOG_LEVEL: INFO
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: analistic_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@analistic.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    profiles:
+      - dev   # solo se levanta con: docker compose --profile dev up
+
+volumes:
+  postgres_data:

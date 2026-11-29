@@ -1,0 +1,26 @@
+{
+  "competition": {"name": "Premier League", "code": "PL", "id": 2021},
+  "season": {"startDate": "2026-08-16", "endDate": "2027-05-24", "currentMatchday": 5},
+  "teams": [
+    {"id": 57,  "name": "Arsenal FC",           "shortName": "Arsenal",    "tla": "ARS", "area": {"name": "England"}},
+    {"id": 58,  "name": "Aston Villa FC",        "shortName": "Aston Villa","tla": "AVL", "area": {"name": "England"}},
+    {"id": 61,  "name": "Chelsea FC",            "shortName": "Chelsea",    "tla": "CHE", "area": {"name": "England"}},
+    {"id": 62,  "name": "Everton FC",            "shortName": "Everton",    "tla": "EVE", "area": {"name": "England"}},
+    {"id": 63,  "name": "Fulham FC",             "shortName": "Fulham",     "tla": "FUL", "area": {"name": "England"}},
+    {"id": 64,  "name": "Liverpool FC",          "shortName": "Liverpool",  "tla": "LIV", "area": {"name": "England"}},
+    {"id": 65,  "name": "Manchester City FC",    "shortName": "Man City",   "tla": "MCI", "area": {"name": "England"}},
+    {"id": 66,  "name": "Manchester United FC",  "shortName": "Man United", "tla": "MUN", "area": {"name": "England"}},
+    {"id": 67,  "name": "Newcastle United FC",   "shortName": "Newcastle",  "tla": "NEW", "area": {"name": "England"}},
+    {"id": 73,  "name": "Tottenham Hotspur FC",  "shortName": "Spurs",      "tla": "TOT", "area": {"name": "England"}},
+    {"id": 76,  "name": "Wolverhampton Wanderers FC","shortName":"Wolves",  "tla": "WOL", "area": {"name": "England"}},
+    {"id": 328, "name": "Burnley FC",            "shortName": "Burnley",    "tla": "BUR", "area": {"name": "England"}},
+    {"id": 341, "name": "Leeds United FC",       "shortName": "Leeds",      "tla": "LEE", "area": {"name": "England"}},
+    {"id": 354, "name": "Crystal Palace FC",     "shortName": "Crystal Palace","tla":"CRY","area": {"name": "England"}},
+    {"id": 356, "name": "Sheffield United FC",   "shortName": "Sheff Utd",  "tla": "SHU", "area": {"name": "England"}},
+    {"id": 379, "name": "Ipswich Town FC",       "shortName": "Ipswich",    "tla": "IPS", "area": {"name": "England"}},
+    {"id": 388, "name": "Leicester City FC",     "shortName": "Leicester",  "tla": "LEI", "area": {"name": "England"}},
+    {"id": 394, "name": "Nottingham Forest FC",  "shortName": "Nott'm Forest","tla":"NOT","area": {"name": "England"}},
+    {"id": 397, "name": "Brighton & Hove Albion FC","shortName":"Brighton", "tla": "BHA", "area": {"name": "England"}},
+    {"id": 402, "name": "Brentford FC",          "shortName": "Brentford",  "tla": "BRE", "area": {"name": "England"}}
+  ]
+}

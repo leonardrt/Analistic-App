@@ -1,0 +1,94 @@
+{
+  "dates": [
+    {
+      "date": "2026-07-15",
+      "games": [
+        {
+          "gamePk": 746001,
+          "gameDate": "2026-07-15T23:10:00Z",
+          "status": {
+            "abstractGameState": "Final",
+            "detailedState": "Final"
+          },
+          "teams": {
+            "away": {
+              "team": {"id": 147, "name": "New York Yankees"},
+              "score": 5,
+              "isWinner": false
+            },
+            "home": {
+              "team": {"id": 111, "name": "Boston Red Sox"},
+              "score": 7,
+              "isWinner": true
+            }
+          }
+        },
+        {
+          "gamePk": 746002,
+          "gameDate": "2026-07-16T00:40:00Z",
+          "status": {
+            "abstractGameState": "Final",
+            "detailedState": "Final"
+          },
+          "teams": {
+            "away": {
+              "team": {"id": 136, "name": "Seattle Mariners"},
+              "score": 3,
+              "isWinner": false
+            },
+            "home": {
+              "team": {"id": 117, "name": "Houston Astros"},
+              "score": 6,
+              "isWinner": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "games": [
+        {
+          "gamePk": 746003,
+          "gameDate": "2026-07-16T22:10:00Z",
+          "status": {
+            "abstractGameState": "Preview",
+            "detailedState": "Scheduled"
+          },
+          "teams": {
+            "away": {
+              "team": {"id": 119, "name": "Los Angeles Dodgers"},
+              "score": null,
+              "isWinner": false
+            },
+            "home": {
+              "team": {"id": 137, "name": "San Francisco Giants"},
+              "score": null,
+              "isWinner": false
+            }
+          }
+        },
+        {
+          "gamePk": 746004,
+          "gameDate": "2026-07-16T23:05:00Z",
+          "status": {
+            "abstractGameState": "Preview",
+            "detailedState": "Scheduled"
+          },
+          "teams": {
+            "away": {
+              "team": {"id": 144, "name": "Atlanta Braves"},
+              "score": null,
+              "isWinner": false
+            },
+            "home": {
+              "team": {"id": 143, "name": "Philadelphia Phillies"},
+              "score": null,
+              "isWinner": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

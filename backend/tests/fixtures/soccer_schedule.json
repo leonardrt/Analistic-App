@@ -1,0 +1,53 @@
+{
+  "competition": {"name": "Premier League", "code": "PL", "id": 2021},
+  "matches": [
+    {
+      "id": 500001,
+      "utcDate": "2026-09-14T14:00:00Z",
+      "status": "FINISHED",
+      "matchday": 5,
+      "homeTeam": {"id": 65, "name": "Manchester City FC"},
+      "awayTeam": {"id": 64, "name": "Liverpool FC"},
+      "score": {
+        "fullTime": {"home": 2, "away": 2},
+        "winner": "DRAW"
+      }
+    },
+    {
+      "id": 500002,
+      "utcDate": "2026-09-14T16:30:00Z",
+      "status": "FINISHED",
+      "matchday": 5,
+      "homeTeam": {"id": 57, "name": "Arsenal FC"},
+      "awayTeam": {"id": 73, "name": "Tottenham Hotspur FC"},
+      "score": {
+        "fullTime": {"home": 3, "away": 1},
+        "winner": "HOME_TEAM"
+      }
+    },
+    {
+      "id": 500003,
+      "utcDate": "2026-09-21T14:00:00Z",
+      "status": "TIMED",
+      "matchday": 6,
+      "homeTeam": {"id": 64, "name": "Liverpool FC"},
+      "awayTeam": {"id": 57, "name": "Arsenal FC"},
+      "score": {
+        "fullTime": {"home": null, "away": null},
+        "winner": null
+      }
+    },
+    {
+      "id": 500004,
+      "utcDate": "2026-09-21T16:30:00Z",
+      "status": "TIMED",
+      "matchday": 6,
+      "homeTeam": {"id": 61, "name": "Chelsea FC"},
+      "awayTeam": {"id": 65, "name": "Manchester City FC"},
+      "score": {
+        "fullTime": {"home": null, "away": null},
+        "winner": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-900: #13131f;
+  --surface-950: #0d0d18;
+}
+
+body {
+  background-color: var(--surface-950);
+}
