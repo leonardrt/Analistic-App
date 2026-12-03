@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -33,18 +33,20 @@ def list_games(
     """
     target_date = date_filter or date.today()
 
+    start_of_day = datetime(
+        target_date.year,
+        target_date.month,
+        target_date.day,
+        tzinfo=timezone.utc,
+    )
+    end_of_day = start_of_day + timedelta(days=1)
+
     q = (
         db.query(Game)
         .options(joinedload(Game.home_team), joinedload(Game.away_team))
         .filter(
-            Game.scheduled_at >= datetime(
-                target_date.year, target_date.month, target_date.day,
-                tzinfo=timezone.utc
-            ),
-            Game.scheduled_at < datetime(
-                target_date.year, target_date.month, target_date.day + 1,
-                tzinfo=timezone.utc
-            ),
+            Game.scheduled_at >= start_of_day,
+            Game.scheduled_at < end_of_day,
         )
     )
 

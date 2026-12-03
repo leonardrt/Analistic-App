@@ -3,10 +3,13 @@ import { ProbabilityBar } from "@/components/ProbabilityBar";
 import { DataQualityBadge } from "@/components/DataQualityBadge";
 import type { Game, Prediction } from "@/types";
 
-interface Props { params: { id: string } }
+interface Props {
+   params: Promise<{ id: string }>;
+}
 
 export default async function GameDetailPage({ params }: Props) {
-  const gameId = Number(params.id);
+  const { id } = await params;
+  const gameId = Number(id);
 
   let game: Game | null = null;
   let prediction: Prediction | null = null;
