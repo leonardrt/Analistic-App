@@ -16,8 +16,8 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.orm import Session, joinedload
 
 from app.core.deps import get_optional_user
 from app.database import get_db
@@ -30,6 +30,7 @@ from app.schemas.prediction import (
     DATA_QUALITY_LABELS,
     OddsSnapshot,
     PredictionOut,
+    RecentPredictionOut,
     ValueIndicator,
 )
 
@@ -109,6 +110,37 @@ def get_prediction(
         value_indicators=value_indicators,
         brier_score=latest_pred.brier_score,
     )
+
+
+@router.get("/predictions/recent", response_model=list[RecentPredictionOut])
+def get_recent_predictions(
+    limit: int = Query(10, ge=1, le=50),
+    sport: str = Query("nba"),
+    db: Session = Depends(get_db),
+):
+    """
+    Devuelve las últimas N predicciones resueltas (brier_score NOT NULL).
+    Solo incluye predicciones emitidas antes del inicio del partido
+    (issued_at < game.scheduled_at).
+    Lectura pura — no crea ni sobreescribe predicciones.
+    """
+    rows = (
+        db.query(Prediction)
+        .options(
+            joinedload(Prediction.game).joinedload(Game.home_team),
+            joinedload(Prediction.game).joinedload(Game.away_team),
+        )
+        .join(Game, Prediction.game_id == Game.id)
+        .filter(
+            Prediction.brier_score.isnot(None),
+            Prediction.issued_at < Game.scheduled_at,
+            Game.sport == sport,
+        )
+        .order_by(Prediction.issued_at.desc())
+        .limit(limit)
+        .all()
+    )
+    return [RecentPredictionOut.model_validate(p) for p in rows]
 
 
 # ─────────────────────────────────────────────────────────────────────────────

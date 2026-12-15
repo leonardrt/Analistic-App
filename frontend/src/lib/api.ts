@@ -1,7 +1,11 @@
 import type {
   AccuracyStats,
   Game,
+  GameRoster,
+  PlayerDetail,
+  PlayerListItem,
   Prediction,
+  RecentPrediction,
   RankingsOut,
   Sport,
   TokenOut,
@@ -56,6 +60,14 @@ export function getPrediction(gameId: number, token?: string): Promise<Predictio
   return get<Prediction>(`/api/v1/games/${gameId}/prediction`, token);
 }
 
+export function getRecentPredictions(
+  limit = 10,
+  sport: Sport = "nba"
+): Promise<RecentPrediction[]> {
+  const params = new URLSearchParams({ limit: String(limit), sport });
+  return get<RecentPrediction[]>(`/api/v1/predictions/recent?${params}`);
+}
+
 // ── Rankings ───────────────────────────────────────────────────────────────
 
 export function getRankings(season?: number, sport: Sport = "nba"): Promise<RankingsOut> {
@@ -104,6 +116,35 @@ export function deleteAlertPreference(id: number, token: string) {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
   });
+}
+
+// ── Players ────────────────────────────────────────────────────────────────
+
+export function getPlayers(opts?: {
+  teamId?: number;
+  bdlTeamId?: number;
+  season?: number;
+  name?: string;
+  limit?: number;
+  offset?: number;
+}): Promise<PlayerListItem[]> {
+  const params = new URLSearchParams();
+  if (opts?.teamId) params.set("team_id", String(opts.teamId));
+  if (opts?.bdlTeamId) params.set("bdl_team_id", String(opts.bdlTeamId));
+  if (opts?.season) params.set("season", String(opts.season));
+  if (opts?.name) params.set("name", opts.name);
+  if (opts?.limit) params.set("limit", String(opts.limit));
+  if (opts?.offset) params.set("offset", String(opts.offset));
+  return get<PlayerListItem[]>(`/api/v1/players?${params}`);
+}
+
+export function getPlayer(id: number): Promise<PlayerDetail> {
+  return get<PlayerDetail>(`/api/v1/players/${id}`);
+}
+
+export function getGameRoster(gameId: number, season?: number): Promise<GameRoster> {
+  const q = season ? `?season=${season}` : "";
+  return get<GameRoster>(`/api/v1/games/${gameId}/players${q}`);
 }
 
 export function getPendingAlerts(token: string) {

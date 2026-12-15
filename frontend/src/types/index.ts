@@ -124,6 +124,126 @@ export interface Prediction {
   brier_score: number | null;
 }
 
+// ─── Predicciones recientes (dashboard) ──────────────────────────────────
+
+export interface TeamBrief {
+  id: number;
+  abbreviation: string;
+  full_name: string;
+  city: string;
+}
+
+export interface GameBrief {
+  id: number;
+  scheduled_at: string;
+  status: string;
+  home_score: number | null;
+  away_score: number | null;
+  home_team: TeamBrief;
+  away_team: TeamBrief;
+  sport: string;
+  season: number;
+  season_type: string;
+}
+
+export interface RecentPrediction {
+  id: number;
+  game_id: number;
+  model_version: string;
+  home_win_prob: number | null;
+  draw_prob: number | null;
+  away_win_prob: number | null;
+  confidence: string | null;
+  brier_score: number;
+  issued_at: string;
+  is_demo: boolean;
+  game: GameBrief;
+}
+
+// ─── Jugadores NBA ────────────────────────────────────────────────────────
+
+export interface PlayerAvailability {
+  status: "available" | "questionable" | "doubtful" | "out" | "unknown";
+  injury_description: string | null;
+  source: string;
+  report_date: string | null;
+  captured_at: string;
+  is_stale: boolean;
+}
+
+export interface PlayerSeasonStats {
+  season: number;
+  season_type: string;
+  team_id: number;
+  team_abbr: string | null;
+  games_played: number | null;
+  games_started: number | null;
+  min_per_game: number | null;
+  pts_per_game: number | null;
+  ast_per_game: number | null;
+  reb_per_game: number | null;
+  stl_per_game: number | null;
+  blk_per_game: number | null;
+  tov_per_game: number | null;
+  fg_pct: number | null;
+  fg3_pct: number | null;
+  ft_pct: number | null;
+  source: string;
+  fetched_at: string;
+}
+
+export interface PlayerTeamHistory {
+  season: number;
+  season_type: string;
+  team_id: number;
+  team_abbr: string | null;
+  team_full_name: string | null;
+  is_primary_team: boolean;
+  source: string;
+  confirmed: boolean;
+  created_at: string;
+}
+
+export interface PlayerListItem {
+  id: number;
+  bdl_id: number;
+  nba_id: number | null;
+  id_verified: boolean;
+  first_name: string;
+  last_name: string;
+  position: string | null;
+  jersey_number: string | null;
+  current_season_stats: PlayerSeasonStats | null;
+  availability: PlayerAvailability | null;
+  current_team_abbr: string | null;
+}
+
+export interface PlayerDetail extends PlayerListItem {
+  height_inches: number | null;
+  weight_pounds: number | null;
+  country: string | null;
+  college: string | null;
+  draft_year: number | null;
+  draft_round: number | null;
+  draft_pick: number | null;
+  sport: string;
+  bdl_fetched_at: string;
+  nba_fetched_at: string | null;
+  season_stats: PlayerSeasonStats[];
+  team_history: PlayerTeamHistory[];
+  coverage_note: string;
+}
+
+export interface GameRoster {
+  game_id: number;
+  home_team_abbr: string;
+  away_team_abbr: string;
+  season: number;
+  coverage_note: string;
+  home_roster: PlayerListItem[];
+  away_roster: PlayerListItem[];
+}
+
 // ─── Validación del modelo ────────────────────────────────────────────────
 
 export interface ConfidenceBand {

@@ -1,7 +1,7 @@
-import { getGame, getPrediction } from "@/lib/api";
+import { getGame, getPrediction, getGameRoster } from "@/lib/api";
 import { ProbabilityBar } from "@/components/ProbabilityBar";
 import { DataQualityBadge } from "@/components/DataQualityBadge";
-import type { Game, Prediction } from "@/types";
+import type { Game, GameRoster, Prediction } from "@/types";
 
 interface Props {
    params: Promise<{ id: string }>;
@@ -13,9 +13,13 @@ export default async function GameDetailPage({ params }: Props) {
 
   let game: Game | null = null;
   let prediction: Prediction | null = null;
+  let roster: GameRoster | null = null;
 
   try { game = await getGame(gameId); } catch {}
   try { prediction = await getPrediction(gameId); } catch {}
+  if (game) {
+    try { roster = await getGameRoster(gameId); } catch {}
+  }
 
   if (!game) {
     return (
@@ -149,6 +153,79 @@ export default async function GameDetailPage({ params }: Props) {
           </div>
         )}
       </section>
+
+      {/* Roster section */}
+      {roster && (
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-white">Disponibilidad de jugadores</h2>
+          </div>
+          <p className="text-xs text-zinc-600">{roster.coverage_note}</p>
+
+          {roster.home_roster.length === 0 && roster.away_roster.length === 0 ? (
+            <p className="text-sm text-zinc-500">
+              No hay datos de roster para este partido en la temporada {roster.season}.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {[
+                { label: `${roster.home_team_abbr} (Local)`, players: roster.home_roster },
+                { label: `${roster.away_team_abbr} (Visitante)`, players: roster.away_roster },
+              ].map(({ label, players }) => (
+                <div key={label} className="rounded-xl border border-zinc-700 bg-zinc-800/40 overflow-hidden">
+                  <div className="px-4 py-3 border-b border-zinc-700">
+                    <h3 className="font-semibold text-zinc-200">{label}</h3>
+                    <p className="text-xs text-zinc-500 mt-0.5">{players.length} jugadores</p>
+                  </div>
+                  {players.length === 0 ? (
+                    <p className="px-4 py-3 text-sm text-zinc-600">Sin datos de roster.</p>
+                  ) : (
+                    <ul className="divide-y divide-zinc-700/50">
+                      {players.map((p) => {
+                        const avStatus = p.availability?.status ?? "unknown";
+                        const avColor: Record<string, string> = {
+                          available: "text-green-400",
+                          questionable: "text-yellow-400",
+                          doubtful: "text-orange-400",
+                          out: "text-red-400",
+                          unknown: "text-zinc-600",
+                        };
+                        return (
+                          <li key={p.id} className="flex items-center gap-3 px-4 py-2.5 hover:bg-zinc-700/30 transition-colors">
+                            <span className="text-xs text-zinc-500 w-6 text-right">
+                              {p.jersey_number ?? "—"}
+                            </span>
+                            <div className="flex-1 min-w-0">
+                              <a
+                                href={`/jugadores/${p.id}`}
+                                className="text-sm font-medium text-zinc-200 hover:text-indigo-400 transition-colors"
+                              >
+                                {p.first_name} {p.last_name}
+                              </a>
+                              {p.position && (
+                                <span className="ml-1.5 text-xs text-zinc-600">{p.position}</span>
+                              )}
+                            </div>
+                            {p.current_season_stats && (
+                              <div className="text-xs text-zinc-500 hidden sm:flex gap-3">
+                                <span>{p.current_season_stats.pts_per_game?.toFixed(1) ?? "—"} pts</span>
+                                <span>{p.current_season_stats.reb_per_game?.toFixed(1) ?? "—"} reb</span>
+                              </div>
+                            )}
+                            <span className={`text-xs capitalize ${avColor[avStatus]}`}>
+                              {avStatus === "unknown" ? "—" : avStatus}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 }
