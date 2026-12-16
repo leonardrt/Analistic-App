@@ -13,6 +13,43 @@ from typing import Any
 from pydantic import BaseModel, model_validator
 
 
+class TeamBrief(BaseModel):
+    id: int
+    abbreviation: str
+    full_name: str
+    city: str
+    model_config = {"from_attributes": True}
+
+
+class GameBrief(BaseModel):
+    id: int
+    scheduled_at: datetime
+    status: str
+    home_score: int | None
+    away_score: int | None
+    home_team: TeamBrief
+    away_team: TeamBrief
+    sport: str
+    season: int
+    season_type: str
+    model_config = {"from_attributes": True}
+
+
+class RecentPredictionOut(BaseModel):
+    id: int
+    game_id: int
+    model_version: str
+    home_win_prob: float | None
+    draw_prob: float | None = None
+    away_win_prob: float | None
+    confidence: str | None
+    brier_score: float
+    issued_at: datetime
+    is_demo: bool
+    game: GameBrief
+    model_config = {"from_attributes": True}
+
+
 class OddsSnapshot(BaseModel):
     bookmaker: str
     home_odds: float | None

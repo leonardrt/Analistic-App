@@ -154,6 +154,72 @@ def _sync_nfl_teams():
         logger.info("sync_nfl_teams: %d equipos", count)
 
 
+def _predict_upcoming() -> None:
+    """
+    Genera predicciones pre-partido para todos los juegos programados
+    en las próximas 48 horas que aún no tienen pronóstico.
+
+    Se ejecuta 3 veces al día (09:00, 15:00, 21:00 UTC) para cubrir
+    todos los deportes y zonas horarias.
+
+    - 09:00 UTC: cubre Soccer europeo (partidos de tarde/noche local)
+    - 15:00 UTC: cubre NBA/NFL (tras sync_odds de 14:00)
+    - 21:00 UTC: captura partidos tarde añadidos al calendario
+
+    Solo genera predicciones nuevas; no sobreescribe las existentes.
+    Los errores por partido se registran individualmente y no detienen el lote.
+    """
+    from datetime import datetime, timedelta, timezone
+
+    from sqlalchemy import not_, exists as sa_exists
+
+    from app.database import db_session
+    from app.engine.predictor import predict_game
+    from app.models.game import Game
+    from app.models.prediction import Prediction
+
+    now = datetime.now(timezone.utc)
+    lookahead = now + timedelta(hours=48)
+
+    with db_session() as db:
+        no_pred = ~sa_exists(
+            db.query(Prediction.id)
+            .filter(Prediction.game_id == Game.id)
+            .correlate(Game)
+            .subquery()
+        )
+
+        upcoming = (
+            db.query(Game)
+            .filter(
+                Game.status == "scheduled",
+                Game.scheduled_at > now,
+                Game.scheduled_at <= lookahead,
+                no_pred,
+            )
+            .all()
+        )
+
+        generated = 0
+        errors = 0
+        for game in upcoming:
+            try:
+                predict_game(game.id, db)
+                generated += 1
+            except Exception as exc:
+                logger.warning(
+                    "predict_upcoming: error partido %d (%s): %s",
+                    game.id, game.sport, exc,
+                )
+                errors += 1
+
+        db.commit()
+        logger.info(
+            "predict_upcoming: %d predicciones generadas, %d errores (ventana +48h)",
+            generated, errors,
+        )
+
+
 def start_scheduler() -> None:
     global _scheduler
     if _scheduler is not None:
@@ -236,6 +302,16 @@ def start_scheduler() -> None:
         trigger=CronTrigger(day_of_week="mon", hour=5, minute=0),
         id="sync_nfl_teams",
         replace_existing=True,
+    )
+
+    # Predicciones pre-partido — 3x/día para todos los deportes
+    # 09:00 UTC → Soccer europeo | 15:00 UTC → NBA/NFL (post odds) | 21:00 UTC → late games
+    _scheduler.add_job(
+        _predict_upcoming,
+        trigger=CronTrigger(hour="9,15,21", minute=0),
+        id="predict_upcoming",
+        replace_existing=True,
+        misfire_grace_time=300,
     )
 
     _scheduler.start()

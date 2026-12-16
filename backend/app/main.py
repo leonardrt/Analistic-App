@@ -16,6 +16,7 @@ from app.api.alerts import router as alerts_router
 from app.api.auth import router as auth_router
 from app.api.games import router as games_router
 from app.api.health import router as health_router
+from app.api.players import router as players_router
 from app.api.predictions import router as predictions_router
 from app.api.rankings import router as rankings_router
 from app.api.validation import router as validation_router
@@ -69,3 +70,4 @@ app.include_router(predictions_router)
 app.include_router(rankings_router)
 app.include_router(validation_router)
 app.include_router(alerts_router)
+app.include_router(players_router)
